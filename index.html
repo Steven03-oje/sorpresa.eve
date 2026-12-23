@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8f102b">
+<title>Una carta para ti ❤️</title>
+<style>
+:root{--wine:#8f102b;--red:#c52e4b;--rose:#f5cbd2;--cream:#fff8f1;--ink:#542936;--gold:#d8aa70}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 15% 15%,#ffe8e8 0,transparent 28%),radial-gradient(circle at 85% 80%,#f7d8df 0,transparent 30%),linear-gradient(135deg,#fff8f1,#fbe8e7);overflow-x:hidden}
+button{font:inherit}.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.heart{position:absolute;color:#d34b65;opacity:.16;animation:float 12s linear infinite;bottom:-50px}@keyframes float{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;max-width:980px;margin:auto;padding:30px 18px 125px;text-align:center}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#a35b69}.hero-title{font-size:clamp(2rem,6vw,3.8rem);font-weight:normal;margin:12px 0;color:var(--wine)}.intro{max-width:570px;margin:0 auto 30px;line-height:1.7;color:#805765}
+.envelope-wrap{perspective:1100px;width:min(330px,88vw);height:235px;margin:35px auto 28px;cursor:pointer;position:relative;outline:none}
+.envelope{position:absolute;inset:0;background:#b51f3d;border-radius:8px;box-shadow:0 20px 45px #6f18352b;transform-style:preserve-3d}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#d94b62,#9d1634);clip-path:polygon(0 0,50% 58%,100% 0);z-index:4;transform-origin:top;transition:transform 1s ease}
+.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#a71938 50%,#c82e4d 50%);clip-path:polygon(0 100%,50% 48%,100% 100%);z-index:3}
+.seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#f9d6d5,#c43a55);color:white;font-size:27px;box-shadow:0 3px 12px #64152c66;transition:opacity .4s}
+.letter{position:absolute;z-index:2;left:7%;right:7%;bottom:8px;height:205px;background:var(--cream);padding:24px 18px;border-radius:5px;box-shadow:0 5px 16px #46152b22;transition:transform 1s ease;display:flex;flex-direction:column;justify-content:center}
+.letter strong{font-size:1.4rem;color:var(--wine);font-weight:normal}.letter small{margin-top:12px;font:12px Arial;color:#a16a76}
+.envelope-wrap.open .envelope:before{transform:rotateX(180deg);z-index:1}.envelope-wrap.open .seal{opacity:0}.envelope-wrap.open .letter{transform:translateY(-125px);transition-delay:.35s}
+.hint{font:12px Arial;color:#a36d79;margin-top:8px}
+#memories{display:none;margin:70px auto 25px;animation:rise .8s both}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.section-title{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:normal;color:var(--wine);margin:0 0 8px}.sub{font:13px Arial;color:#956c75;margin:0 auto 28px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:720px;margin:auto}
+.photo-card{border:0;background:#fffdf9;padding:12px 12px 18px;box-shadow:0 10px 28px #70223b17;transform:rotate(var(--tilt));transition:transform .35s,box-shadow .35s;cursor:pointer;color:var(--wine)}
+.photo-card:hover{transform:translateY(-7px) rotate(0deg);box-shadow:0 18px 32px #70223b28}.photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:linear-gradient(135deg,#f7d9dc,#f2c4cd);border:1px solid #f1dce0}.photo-card span{display:block;padding-top:12px;font-size:1.08rem}
+.note{font:11px Arial;color:#a57b83;margin-top:18px}
+.progress-area{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:13px max(18px,calc((100vw - 780px)/2)) 17px;background:#fffaf4ed;backdrop-filter:blur(12px);border-top:1px solid #efd6d8;box-shadow:0 -8px 25px #6f183510}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font:12px Arial;color:#81505d;margin-bottom:8px}.track{height:13px;border-radius:20px;background:#f0dadd;position:relative;margin:0 28px 0 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#d34b65,#9e1735);border-radius:20px;transition:width .7s ease}.penguin{position:absolute;right:-29px;top:50%;transform:translateY(-57%);font-size:27px;transition:left .7s ease;filter:drop-shadow(0 3px 2px #50203320)}.progress-bottom{font:10px Arial;color:#aa7a84;margin-top:6px}
+#surprise{display:none;margin:55px auto 30px;max-width:650px;padding:35px 22px;background:#fffaf5;border:1px solid #efd2d5;border-radius:18px;box-shadow:0 18px 45px #701d3215;animation:rise .8s both}
+.big-heart{font-size:38px;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.reveal-btn,.yes{border:0;border-radius:999px;background:var(--wine);color:white;padding:15px 25px;cursor:pointer;box-shadow:0 8px 20px #8f102b35;transition:transform .25s,background .25s}.reveal-btn:hover,.yes:hover{transform:translateY(-3px);background:#b51f3d}
+#invite{display:none;margin-top:28px;animation:rise .7s both}.invite-title{font-size:clamp(2rem,5vw,3rem);font-weight:normal;color:var(--wine);margin:10px 0}.invite-copy{line-height:1.8;max-width:500px;margin:12px auto 22px}.choices{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;min-height:70px}.no{border:1px solid #d7aeb7;background:#fff;color:#8f5361;border-radius:999px;padding:13px 22px;cursor:pointer;transition:transform .25s,opacity .25s}.yes{font-size:1rem}.accepted{display:none;margin:22px auto 0;padding:18px;background:#fff0f1;border-radius:14px;line-height:1.6;color:var(--wine)}
+footer{margin-top:55px;color:#a77b83;font:11px Arial;letter-spacing:.08em}
+dialog{border:0;border-radius:18px;padding:14px;background:#fffaf5;color:var(--wine);width:min(540px,92vw);box-shadow:0 25px 80px #31101c66}dialog::backdrop{background:#32101f99;backdrop-filter:blur(5px)}.modal-photo{width:100%;max-height:48vh;object-fit:contain;background:#f8e9e9;border-radius:10px}.modal-phrase{font-size:1.35rem;line-height:1.5;padding:12px 14px 5px}.modal-close{border:0;background:#f4dce0;color:var(--wine);border-radius:30px;padding:10px 18px;cursor:pointer}
+@media(max-width:520px){main{padding-top:22px}.gallery{gap:12px}.photo-card{padding:8px 8px 13px}.photo-card span{font-size:.95rem}.envelope-wrap.open .letter{transform:translateY(-105px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="ambient" id="ambient"></div>
+<main>
+  <div class="eyebrow">Una pequeña sorpresa hecha con amor</div>
+  <h1 class="hero-title">Para alguien muy especial</h1>
+  <p class="intro">Hay cosas que merecen abrirse despacito. Esta es una de ellas. He preparado algo para ti… ❤️</p>
+  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Abrir la carta">
+    <div class="envelope"></div><div class="letter"><strong>Para ti, mi amor</strong><small>Con todo mi cariño · abre cuando quieras</small></div><div class="seal">♥</div>
+  </div>
+  <div class="hint" id="hint">Toca el sobre para abrir tu carta</div>
+
+  <section id="memories">
+    <h2 class="section-title">Pequeños pedacitos de nosotros</h2>
+    <p class="sub">Toca cada recuerdo. Hay una frase esperándote detrás de cada foto.</p>
+    <div class="gallery" id="gallery"></div>
+    <p class="note">Las frases son originales, escritas para esta carta como homenaje a la sensibilidad de la poesía de amor.</p>
+  </section>
+
+  <section id="surprise">
+    <div class="big-heart">♥</div>
+    <h2 class="section-title">Todavía queda una cosita…</h2>
+    <p class="intro">Porque mereces que te cuiden, te mimen y te regalen un ratito para desconectar.</p>
+    <button class="reveal-btn" id="reveal">Dale al botón, te llevarás una sorpresa ✨</button>
+    <div id="invite">
+      <div class="eyebrow">INVITACIÓN ESPECIAL</div>
+      <h2 class="invite-title">¿Te vienes conmigo al spa?</h2>
+      <p class="invite-copy">Estás invitada a disfrutar de un día de spa conmigo. ❤️<br><strong>Todo pagado y organizado por mí.</strong><br>Tú solo tienes que venir, relajarte y dejarte querer. ¡La fecha la elegimos juntos!</p>
+      <div class="choices">
+        <button class="yes" id="yes">¡Sí, quiero! ❤️</button>
+        <button class="no" id="no">No, me apetece</button>
+      </div>
+      <div class="accepted" id="accepted">¡Sorpresa! 🥰 Entonces queda oficialmente pendiente nuestro día de relax. Yo me encargo de todo. Te quiero.</div>
+    </div>
+  </section>
+  <footer>HECHA CON AMOR, PARA TI ♥</footer>
+</main>
+
+<div class="progress-area">
+  <div class="progress-top"><span>Nuestros recuerdos</span><strong id="percent">0%</strong></div>
+  <div class="track"><div class="fill" id="fill"></div><span class="penguin" id="penguin">🐧</span></div>
+  <div class="progress-bottom" id="progressText">Abre y cierra cada recuerdo para avanzar</div>
+</div>
+
+<dialog id="photoDialog">
+  <img class="modal-photo" id="modalImg" alt="Nuestro recuerdo">
+  <div class="modal-phrase" id="modalPhrase"></div>
+  <button class="modal-close" id="closePhoto">Guardar este recuerdo ♥</button>
+</dialog>
+<script>
+const memories = [
+  {file:"fotos/foto-1.jpg", label:"Un momento nuestro", phrase:"Contigo, hasta los días sencillos encuentran una manera bonita de quedarse en la memoria."},
+  {file:"fotos/foto-2.jpg", label:"Una sonrisa que guardo", phrase:"Hay sonrisas que iluminan una habitación; la tuya consigue iluminarme la vida."},
+  {file:"fotos/foto-3.jpg", label:"Nuestro pequeño mundo", phrase:"No necesito que cada día sea perfecto; me basta con seguir encontrando caminos a tu lado."},
+  {file:"fotos/foto-4.jpg", label:"Mi lugar favorito", phrase:"A veces el mejor destino no es un lugar: es esa persona con la que todo se siente como hogar."}
+];
+const gallery=document.querySelector("#gallery");
+let openedIndex=null, completed=new Set();
+memories.forEach((m,i)=>{
+  const b=document.createElement("button"); b.className="photo-card"; b.style.setProperty("--tilt",i%2?"1.5deg":"-1.5deg");
+  const img=document.createElement("img");img.src=m.file;img.alt=m.label;
+  img.onerror=()=>{img.style.display="none";const fallback=document.createElement("div");fallback.style.cssText="aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#f7d9dc,#f2c4cd);font-size:2rem";fallback.textContent="📷";img.after(fallback)};
+  const label=document.createElement("span");label.textContent=m.label;
+  b.append(img,label);b.addEventListener("click",()=>openPhoto(i));gallery.append(b);
+});
+const dialog=document.querySelector("#photoDialog");
+function openPhoto(i){openedIndex=i;document.querySelector("#modalImg").src=memories[i].file;document.querySelector("#modalPhrase").textContent="“"+memories[i].phrase+"”";dialog.showModal()}
+function closePhoto(){if(openedIndex!==null){completed.add(openedIndex);openedIndex=null;updateProgress()}dialog.close()}
+document.querySelector("#closePhoto").addEventListener("click",closePhoto);
+dialog.addEventListener("click",e=>{if(e.target===dialog)closePhoto()});
+function updateProgress(){const p=Math.round(completed.size/memories.length*100);document.querySelector("#percent").textContent=p+"%";document.querySelector("#fill").style.width=p+"%";document.querySelector("#penguin").style.right=`calc(${100-p}% - 29px)`;document.querySelector("#progressText").textContent=p===100?"¡Lo has conseguido! La última sorpresa te espera ❤️":`${completed.size} de ${memories.length} recuerdos descubiertos`;if(p===100)document.querySelector("#surprise").style.display="block"}
+const envelope=document.querySelector("#envelope");
+function openLetter(){if(envelope.classList.contains("open"))return;envelope.classList.add("open");document.querySelector("#hint").textContent="Una carta escrita pensando en ti…";setTimeout(()=>{document.querySelector("#memories").style.display="block";document.querySelector("#memories").scrollIntoView({behavior:"smooth",block:"start"})},900)}
+envelope.addEventListener("click",openLetter);envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter()}});
+document.querySelector("#reveal").addEventListener("click",()=>{document.querySelector("#invite").style.display="block";document.querySelector("#reveal").textContent="La sorpresa es para ti ❤️";document.querySelector("#invite").scrollIntoView({behavior:"smooth",block:"center"})});
+let noCount=0;document.querySelector("#no").addEventListener("click",()=>{noCount++;const scale=Math.max(.35,1-noCount*.13);document.querySelector("#no").style.transform=`scale(${scale})`;document.querySelector("#no").style.opacity=String(Math.max(.45,1-noCount*.07));document.querySelector("#yes").style.transform=`scale(${Math.min(1.35,1+noCount*.06)})`;document.querySelector("#yes").textContent=noCount>2?"¡SÍ, QUIERO! ❤️":"Sí, quiero ❤️"});
+document.querySelector("#yes").addEventListener("click",()=>{document.querySelector("#accepted").style.display="block";document.querySelector(".choices").style.display="none"});
+for(let i=0;i<16;i++){const h=document.createElement("span");h.className="heart";h.textContent="♥";h.style.left=Math.random()*100+"%";h.style.animationDelay=Math.random()*12+"s";h.style.fontSize=(12+Math.random()*22)+"px";document.querySelector("#ambient").append(h)}
+</script>
+</body></html>
